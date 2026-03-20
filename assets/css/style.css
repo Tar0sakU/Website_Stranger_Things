@@ -1,0 +1,1090 @@
+/* ========== GLOBAL ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: black;
+  color: red;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  margin: 0;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 64px;
+  letter-spacing: 5px;
+}
+
+/* Menu */
+.menu {
+  margin-top: 50px;
+}
+
+.menu a {
+  font-family: 'Cinzel', serif;
+  display: block;
+  margin: 15px auto;
+  width: 300px;
+  padding: 12px;
+  font-size: 26px;
+  text-decoration: none;
+  color: white;
+  border: 2px solid red;
+  text-shadow: 0 0 5px red, 0 0 15px darkred;
+}
+
+.menu a:hover {
+  background-color: red;
+  color: black;
+}
+/* =========================
+   BASE HAWKINS
+========================= */
+
+body.hawkins {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  color: #d0d0d0;
+  background: linear-gradient(
+    to bottom,
+    #05020a 0%,
+    #0d0716 40%,
+    #140b1f 100%
+  );
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* Brume subtile */
+body.hawkins::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at bottom,
+    rgba(30, 80, 40, 0.25),
+    transparent 60%
+  );
+  opacity: 0.4;
+  z-index: 0;
+}
+
+/* =========================
+   CONTENEURS
+========================= */
+
+#scene {
+  position: relative;
+  z-index: 1;
+}
+
+#world {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* =========================
+   TITRES
+========================= */
+
+.hawkins h1 {
+  margin-top: 80px;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #e50914;
+  text-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+}
+
+.hawkins h2 {
+  margin-top: 70px;
+  font-size: 36px;
+  color: #e50914;
+  text-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+.hawkins h3 {
+  margin-top: 45px;
+  font-size: 26px;
+  color: #ff2a2a;
+  text-shadow: 0 0 6px rgba(255, 42, 42, 0.3);
+}
+
+/* =========================
+   TEXTE
+========================= */
+
+.hawkins p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 900px;
+  margin: 0 auto 30px;
+  color: #d0d0d0;
+}
+
+/* =========================
+   LISTES
+========================= */
+
+.hawkins ul {
+  list-style: none;
+  padding: 0;
+  margin: 25px auto 50px;
+  max-width: 850px;
+}
+
+.hawkins ul li {
+  font-size: 17px;
+  margin: 12px 0;
+  padding-left: 22px;
+  position: relative;
+  color: #c0c0c0;
+}
+
+.hawkins ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #e50914;
+}
+
+/* =========================
+   IMAGE DE BIENVENUE
+========================= */
+
+.hero-hawkins {
+  position: relative;
+  margin: 60px auto 100px;
+  max-width: 1000px;
+}
+
+.hero-hawkins img {
+  width: 100%;
+  border-radius: 8px;
+  filter: brightness(0.75);
+  box-shadow: 0 0 35px rgba(229, 9, 20, 0.25);
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  text-align: left;
+}
+
+.hero-text h2 {
+  margin: 0;
+}
+
+.hero-text p {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #f0f0f0;
+  text-shadow: 0 0 10px black;
+}
+
+/* =========================
+   BLOCS LIEUX
+========================= */
+
+.lieu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 100px auto;
+  max-width: 1100px;
+  text-align: left;
+}
+
+.lieu:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.lieu-image img {
+  width: 380px;
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(229, 9, 20, 0.3);
+  transition: transform 0.4s ease;
+}
+
+.lieu-image img:hover {
+  transform: scale(1.03);
+}
+
+.lieu-texte {
+  flex: 1;
+}
+
+/* =========================
+   APPARITION AU SCROLL
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   BOUTON UPSIDE DOWN
+========================= */
+
+.ud-button {
+  margin-top: 80px;
+  padding: 15px 30px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  background: transparent;
+  border: 2px solid #b22222;
+  color: #b22222;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ud-button:hover {
+  background: #b22222;
+  color: white;
+  box-shadow: 0 0 15px rgba(178, 34, 34, 0.6);
+}
+
+/* =========================
+   LIEN RETOUR MENU
+========================= */
+
+.hawkins a.back {
+  display: block;
+  margin-top: 60px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.hawkins a.back:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .lieu {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .lieu-image img {
+    width: 100%;
+  }
+
+  .hero-text {
+    position: static;
+    margin-top: 20px;
+    text-align: center;
+  }
+}
+
+/* ========== UPSIDE DOWN ========== */
+.ud {
+  margin: 0;
+  overflow: hidden;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(120,0,200,0.4) 0%, transparent 85%),
+    radial-gradient(circle at 20% 90%, rgba(20,20,90,0.35) 0%, transparent 90%),
+    radial-gradient(circle at 90% 15%, rgba(180,30,30,0.3) 0%, transparent 85%),
+    linear-gradient(135deg, #05020a 0%, #0d0716 50%, #1a0d1f 100%);
+  animation: voidPulse 25s ease-in-out infinite alternate;
+  color: #e50914;
+  font-family: 'Cinzel', serif;
+}
+
+@keyframes voidPulse {
+  from { filter: brightness(0.9) contrast(1); }
+  to   { filter: brightness(1.05) contrast(1.1); }
+}
+
+/* ===== IMAGE DE BIENVENUE UD ===== */
+.ud-hero {
+  width: 100%;
+  max-height: 70vh;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.ud-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: brightness(0.6) contrast(1.1);
+  object-fit: contain;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.glitch {
+  position: relative;
+  z-index: 1;
+  font-size: 72px;
+  text-align: center;
+  margin-top: 100px;
+  letter-spacing: 6px;
+  color: #e50914;
+  text-shadow:
+    0 0 10px rgba(120,0,255,0.6),
+    0 0 25px rgba(255,0,0,0.4),
+    0 0 40px rgba(0,255,120,0.2);
+}
+
+.ud::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(100deg, transparent 40%, rgba(255,30,30,0.4) 41%, rgba(255,80,80,0.8) 42%, rgba(255,30,30,0.4) 43%, transparent 44%),
+    linear-gradient(260deg, transparent 30%, rgba(180,0,0,0.3) 31%, rgba(255,40,40,0.7) 33%, rgba(180,0,0,0.3) 34%, transparent 36%),
+    linear-gradient(20deg, transparent 55%, rgba(200,30,30,0.35) 56%, rgba(255,70,70,0.6) 57%, rgba(200,30,30,0.35) 58%, transparent 59%);
+  opacity: 0;
+  filter: blur(1.2px);
+  animation: redLightning 8s infinite;
+}
+
+@keyframes redLightning {
+  0%,5%,100% { opacity: 0; }
+  6% { opacity: 0.9; }
+  7% { opacity: 0.3; }
+  8% { opacity: 1; }
+  9% { opacity: 0; }
+  32% { opacity: 0; }
+  33% { opacity: 0.7; }
+  34% { opacity: 0; }
+  61% { opacity: 0; }
+  62% { opacity: 1; }
+  63% { opacity: 0; }
+}
+
+.ud::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0,0,0,0.15), rgba(0,0,0,0.65)),
+    radial-gradient(circle at 20% 80%, rgba(0,0,0,0.3), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(0,0,0,0.25), transparent 65%);
+  mix-blend-mode: multiply;
+  animation: darkBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes darkBreath {
+  from { opacity: 0.7; }
+  to { opacity: 0.95; }
+}
+
+.ud a.back {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  margin-top: 50px;
+  font-size: 20px;
+  text-decoration: none;
+  color: #aaa;
+  transition: all 0.3s ease;
+}
+
+.ud a.back:hover {
+  color: #e50914;
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+}
+
+.monstre {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 90px auto;
+  max-width: 1100px;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+/* inversion gauche / droite */
+.monstre:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.monstre-image img {
+  width: 380px;
+  max-width: 100%;
+  border-radius: 6px;
+  box-shadow: 
+    0 0 25px rgba(229, 9, 20, 0.35),
+    0 0 50px rgba(120, 0, 255, 0.15);
+}
+
+.monstre-texte {
+  flex: 1;
+}
+
+.monstre-texte h3 {
+  margin-top: 0;
+  font-size: 26px;
+  color: #e50914;
+  text-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+.monstre-texte p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #d0d0d0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .monstre {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .monstre-image img {
+    width: 100%;
+  }
+}
+
+/* Abyss */
+/* =========================
+   BASE ABYSSE
+========================= */
+
+body.abyss {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Cinzel', serif;
+  color: #f2f2f2;
+  background: linear-gradient(
+    to bottom,
+    #2a220f 0%,
+    #4a3a18 40%,
+    #7a6230 100%
+  );
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+/* Brume chaude / poussière */
+body.abyss::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,220,160,0.15), transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(200,160,80,0.12), transparent 65%),
+    linear-gradient(to bottom, rgba(255,240,200,0.05), transparent 60%);
+  z-index: 0;
+}
+
+/* =========================
+   IMAGE INTRO
+========================= */
+
+.abyss-hero img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.85) contrast(1.05) sepia(0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* =========================
+   TITRES
+========================= */
+
+body.abyss h1 {
+  position: relative;
+  z-index: 1;
+  margin: 100px 0 60px;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #f5e6b8;
+  text-shadow:
+    0 0 12px rgba(255,230,160,0.4),
+    0 0 30px rgba(120,80,20,0.4);
+}
+
+body.abyss h2 {
+  margin-top: 80px;
+  font-size: 36px;
+  color: #fff1c1;
+  text-shadow: 0 0 8px rgba(255,220,150,0.35);
+}
+
+body.abyss h3 {
+  margin-top: 50px;
+  font-size: 26px;
+  color: #ffe8b0;
+}
+
+/* =========================
+   CONTENU TEXTE
+========================= */
+
+.abyss-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.abyss-content p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+  color: #f2f2f2;
+  text-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.abyss-section {
+  margin: 120px 0 80px;
+}
+
+/* =========================
+   BOUTON SECRET
+========================= */
+
+.secret-button {
+  display: inline-block;
+  padding: 18px 40px;
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  color: #2a220f;
+  background: linear-gradient(
+    to right,
+    #f5e6b8,
+    #e6c980
+  );
+  border-radius: 4px;
+  box-shadow:
+    0 0 25px rgba(255,220,150,0.4),
+    0 0 50px rgba(120,80,20,0.4);
+  transition: all 0.4s ease;
+}
+
+.secret-button:hover {
+  background: #fff3c8;
+  box-shadow:
+    0 0 35px rgba(255,240,200,0.8),
+    0 0 70px rgba(150,100,30,0.8);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   RETOUR MENU
+========================= */
+
+body.abyss a.back {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 80px;
+  font-size: 20px;
+  color: #eee;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+body.abyss a.back:hover {
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(255,240,200,0.6);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  body.abyss h1 {
+    font-size: 48px;
+  }
+
+  body.abyss h2 {
+    font-size: 28px;
+  }
+
+  .abyss-content p {
+    font-size: 17px;
+  }
+}
+
+/* Saisons */
+body.saisons {
+  margin: 0;
+  min-height: auto;
+  background: linear-gradient(180deg, #05020a 0%, #120818 100%);
+  color: #e50914;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+/* ===== TITRE PRINCIPAL ===== */
+body.saisons h1 {
+  margin: 60px 0;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #e50914;
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  margin: auto;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, #e50914, transparent);
+}
+
+/* ===== SAISON ===== */
+.season {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  margin-bottom: 80px;
+  padding-left: 40px;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.season::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  background: #e50914;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+  transition: all 0.3s ease;
+}
+
+.season h2 {
+  margin: 10px 0;
+  font-size: 32px;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.season p {
+  font-size: 18px;
+  color: #ccc;
+  max-width: 600px;
+}
+
+/* ===== ANNÉE ===== */
+.year {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+/* ===== HOVER ===== */
+.season:hover::before {
+  background: white;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+}
+
+.season:hover h2 {
+  color: #e50914;
+}
+
+/* ===== GLOW SPÉCIAL SAISON 5 ===== */
+.season:last-child::before {
+  background: linear-gradient(45deg, #e50914, #8b00ff);
+  box-shadow: 0 0 25px rgba(229, 9, 20, 0.8),
+              0 0 40px rgba(139, 0, 255, 0.7);
+  animation: pulseGlow 2s infinite alternate;
+}
+
+.season:last-child:hover::before {
+  box-shadow: 0 0 35px rgba(229, 9, 20, 1),
+              0 0 55px rgba(139, 0, 255, 1);
+}
+
+/* ===== ANIMATION GLOW ===== */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.8),
+                0 0 40px rgba(139, 0, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(229, 9, 20, 1),
+                0 0 55px rgba(139, 0, 255, 0.9);
+  }
+}
+
+/* ===== RETOUR AU MENU ===== */
+.saisons a.back,
+.saison a.back {
+  display: block;
+  margin: 80px 0 40px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.saisons a.back:hover,
+.saison a.back:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+/* Pages Saison */
+body.saison {
+  margin: 0;
+  padding: 0 0 100px 0;
+
+  min-height: 100vh;
+  height: auto;
+
+  background: linear-gradient(180deg, #05020a 0%, #120818 100%);
+  color: #e50914;
+
+  font-family: 'Cinzel', serif;
+  text-align: center;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ===== TITRE SAISON ===== */
+body.saison h1 {
+  margin: 60px 0 30px;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #e50914;
+  text-shadow: 0 0 12px rgba(229, 9, 20, 0.8);
+}
+
+/* ===== CONTAINER EPISODES ===== */
+.episodes {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto 80px;
+  text-align: left;
+}
+
+/* ===== EPISODE ===== */
+.episode {
+  margin-bottom: 50px;
+  padding: 25px 30px;
+
+  background: rgba(30, 0, 10, 0.35);
+  border-left: 5px solid #e50914;
+  border-radius: 10px;
+
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.45);
+
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.episode:hover {
+  background: rgba(229, 9, 20, 0.15);
+  border-left-color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* ===== TITRE EPISODE ===== */
+.episode h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* ===== TEXTE EPISODE ===== */
+.episode p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #cccccc;
+}
+
+/* ===== BOUTON RETOUR ===== */
+.back-button {
+  margin: 60px auto 0;
+  padding: 15px 32px;
+
+  font-size: 18px;
+  letter-spacing: 2px;
+
+  background: transparent;
+  border: 2px solid #e50914;
+  color: #e50914;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #e50914;
+  color: white;
+}
+
+/* Personnages */
+body.personnages {
+  margin: 0;
+  min-height: auto;
+  background: linear-gradient(180deg, #05020a 0%, #120818 100%);
+  color: #e50914;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+/* ===== TITRE ===== */
+body.personnages h1 {
+  margin: 60px 0;
+  font-size: 64px;
+  letter-spacing: 6px;
+  color: #e50914;
+  text-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+}
+
+/* ===== GALERIE ===== */
+.characters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* ===== CARTE PERSONNAGE ===== */
+.character {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background: rgba(20, 20, 20, 0.8);
+  border: 2px solid #e50914;
+  border-radius: 12px;
+  width: 200px;
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
+}
+
+.character:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+/* ===== IMAGE ===== */
+.character .photo {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 15px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #e50914;
+}
+
+.character .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.character:hover .photo img {
+  transform: scale(1.1);
+}
+
+/* ===== NOM ===== */
+.character h2 {
+  font-size: 24px;
+  margin: 10px 0 5px;
+  color: #e50914;
+}
+
+/* ===== DESCRIPTION ===== */
+.character p {
+  font-size: 16px;
+  color: #ccc;
+}
+
+/* ===== RETOUR ===== */
+.personnages a.back {
+  display: block;
+  margin: 60px 0 40px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.personnages a.back:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+/* DnD */
+body.dnd {
+  margin: 0;
+  padding: 20px 0 80px;
+  min-height: auto;
+  background: #f5f0dc; 
+  font-family: 'Uncial Antiqua', serif;
+  color: #3b2f2f;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ===== TITRE ===== */
+body.dnd h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 52px;
+  margin-bottom: 40px;
+  color: #5a1f1f;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 80%;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* ===== FICHES MONSTRES ===== */
+.card {
+  background: #fdf5e6;
+  border: 2px solid #5a1f1f;
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 0 15px rgba(90,31,31,0.5);
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: #f4ebd7;
+  box-shadow: 0 0 25px rgba(90,31,31,0.8);
+  transform: scale(1.02);
+}
+
+/* ===== TITRE FICHE ===== */
+.card h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #5a1f1f;
+}
+
+/* ===== TEXTE FICHE ===== */
+.card p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+/* ===== LIEN RETOUR ===== */
+.dnd a.back {
+  display: block;
+  margin: 60px 0 40px;
+  color: #5a1f1f;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.dnd a.back:hover {
+  color: #e50914;
+  text-decoration: underline;
+}
+
+.character-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+}
+
+/* =========================
+   PREFERS REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
